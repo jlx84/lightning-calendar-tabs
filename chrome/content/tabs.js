@@ -295,6 +295,27 @@ var LightningCalendarTabs = LightningCalendarTabs || {};
 		this.highlightCurrent(tabs);
 	};
 
+	LightningCalendarTabs.tabs.prototype.makeWeekLabel = function (tab, dateStart, weekCount) {
+		var dateEnd = dateStart.clone();
+		dateEnd.day += weekCount * 7 - 1;
+		dateStart.isDate = true;
+		dateEnd.isDate = true;
+		var interval = this.formatter.formatInterval(dateStart, dateEnd);
+		if (!this.showWeekNumbers) {
+			tab.setAttribute("label", interval);
+			return;
+		}
+
+		// Let Thunderbird handle the user's start of week and week-year boundaries.
+		var weeks = LightningCalendarTabs.win.cal.weekInfoService;
+		var label = "W" + String(weeks.getWeekTitle(dateStart)).padStart(2, "0");
+		if (weekCount > 1) {
+			label += "–W" + String(weeks.getWeekTitle(dateEnd)).padStart(2, "0");
+		}
+		tab.setAttribute("label", label);
+		tab.setAttribute("tooltiptext", interval);
+	};
+
 	LightningCalendarTabs.tabs.prototype.highlightCurrent = function (tabs) {
 		var dateStart = LightningCalendarTabs.tabUtils.getCalendarStartDate();
 		if (dateStart) {

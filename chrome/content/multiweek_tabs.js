@@ -35,6 +35,7 @@ var LightningCalendarTabs = LightningCalendarTabs || {};
 	LightningCalendarTabs.multiWeekTabs = function(pastCount, futureCount, otherDateTabEnabled) {
 		LightningCalendarTabs.tabs.call(this, otherDateTabEnabled);
 		this.periodType = LightningCalendarTabs.tabUtils.PERIOD_MULTIWEEK;
+		this.showWeekNumbers = LightningCalendarTabs.tabUtils.prefs.getBoolPref("extensions.lightningcalendartabs.tabs.multiweeks.show_numbers");
 		this.pastTabs = pastCount;
 		this.futureTabs = futureCount;
 	};
@@ -97,11 +98,7 @@ var LightningCalendarTabs = LightningCalendarTabs || {};
 	
 	LightningCalendarTabs.multiWeekTabs.prototype.makeTabLabel = function(tab, dateStart) {
 		var weekCount = Preferences.get("calendar.weeks.inview", 4);
-		var dateEnd = dateStart.clone();
-		dateEnd.day+= ((weekCount - 1) * 7) + 6;
-		dateStart.isDate = true;
-		dateEnd.isDate = true;
-		tab.setAttribute("label", this.formatter.formatInterval(dateStart, dateEnd));
+		this.makeWeekLabel(tab, dateStart, weekCount);
 	};
 
 })();

@@ -56,14 +56,17 @@ var lightningcalendartabs = class extends ExtensionCommon.ExtensionAPI {
         addWindowListener() {
           let defaultsBranch = Services.prefs.getDefaultBranch("extensions.lightningcalendartabs.tabs.");
           defaultsBranch.setBoolPref("months.enabled", true);
+          defaultsBranch.setBoolPref("months.short_names", false);
           defaultsBranch.setIntPref ("months.future", 6);
           defaultsBranch.setIntPref ("months.past", 3);
 
           defaultsBranch.setBoolPref("multiweeks.enabled", true);
+          defaultsBranch.setBoolPref("multiweeks.show_numbers", false);
           defaultsBranch.setIntPref ("multiweeks.future", 2);
           defaultsBranch.setIntPref ("multiweeks.past", 1);
 
           defaultsBranch.setBoolPref("weeks.enabled", true);
+          defaultsBranch.setBoolPref("weeks.show_numbers", false);
           defaultsBranch.setIntPref ("weeks.future", 2);
           defaultsBranch.setIntPref ("weeks.past", 1);
 

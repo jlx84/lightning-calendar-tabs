@@ -5,6 +5,11 @@ adds tabs for easy switching between months/weeks/days.
 
 All views of calendar are supported. Color of tab texts can be adjusted.
 
+In LCT Options, enable short month names for month tabs or show week
+numbers separately for week and multiweek tabs. Week numbers (such as
+`W01` or `W52–W03`) follow Thunderbird's start of week setting. Hover
+over a numbered tab to see its full date range.
+
 More info: [Link to Mozilla plugin site](https://addons.mozilla.org/thunderbird/addon/lightning-calendar-tabs/)
 
 ## Plugin development note

@@ -33,6 +33,7 @@ var LightningCalendarTabs = LightningCalendarTabs || {};
 	LightningCalendarTabs.monthTabs = function(pastCount, futureCount, otherDateTabEnabled) {
 		LightningCalendarTabs.tabs.call(this, otherDateTabEnabled);
 		this.periodType = LightningCalendarTabs.tabUtils.PERIOD_MONTH;
+		this.shortNames = LightningCalendarTabs.tabUtils.prefs.getBoolPref("extensions.lightningcalendartabs.tabs.months.short_names");
 		this.pastMonths = pastCount;
 		this.futureMonths = futureCount;
 	};
@@ -79,7 +80,9 @@ var LightningCalendarTabs = LightningCalendarTabs || {};
 	};
 	
 	LightningCalendarTabs.monthTabs.prototype.makeTabLabel = function(tab, date) {
-		if (this.formatter.monthName) {
+		if (this.shortNames && this.formatter.formatMonthShort) {
+			tab.setAttribute("label", this.formatter.formatMonthShort(date.year, date.month));
+		} else if (this.formatter.monthName) {
 			//older than 133
 			tab.setAttribute("label", this.formatter.monthName(date.month) + " " + date.year);
 		} else if (this.formatter.formatMonthLong) {
