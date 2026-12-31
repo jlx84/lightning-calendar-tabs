@@ -31,6 +31,9 @@ var preferences = [
 	{ id: "extensions.lightningcalendartabs.tabs.multiweeks.enabled", type: "bool" },
 	{ id: "extensions.lightningcalendartabs.tabs.weeks.enabled", type: "bool" },
 	{ id: "extensions.lightningcalendartabs.tabs.days.enabled", type: "bool" },
+	{ id: "extensions.lightningcalendartabs.tabs.months.short_names", type: "bool" },
+	{ id: "extensions.lightningcalendartabs.tabs.weeks.show_numbers", type: "bool" },
+	{ id: "extensions.lightningcalendartabs.tabs.multiweeks.show_numbers", type: "bool" },
 
 	{ id: "extensions.lightningcalendartabs.tabs.months.past", type: "int" },
 	{ id: "extensions.lightningcalendartabs.tabs.months.future", type: "int" },
